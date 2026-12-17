@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Court Sense: learn badminton by standing on the court</title>
+  <meta name="description" content="An interactive top-down badminton court. Click a spot to see which shots you can play from there, train your footwork, and read about the players who made the game.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Court Sense</h1>
+    <p>Stand anywhere on the court. See what you can hit.</p>
+  </header>
+
+  <main>
+    <section class="stage" aria-label="Interactive court">
+      <div class="court-wrap">
+        <div id="court" class="court"><img src="images/court.jpg" alt="Top-down view of a badminton court"></div>
+        <p class="legend">You are on the bottom half. The opponent is at the top.</p>
+      </div>
+
+      <div class="panel">
+        <div class="tabs" role="tablist">
+          <button role="tab" id="tab-explore" aria-selected="true" data-mode="explore">Explore shots</button>
+          <button role="tab" id="tab-drill" aria-selected="false" data-mode="drill">Footwork drill</button>
+          <button role="tab" aria-selected="false" data-mode="quiz">Name the shot</button>
+          <button role="tab" aria-selected="false" data-mode="plan">Session planner</button>
+        </div>
+
+        <div id="explore" class="view">
+          <h2 id="zone-title">Pick a spot on your side of the court</h2>
+          <p id="zone-text">Each of the six zones has its own best shots. Tap one to see its best shots.</p>
+          <div id="shots" class="shots"></div>
+          <p id="shot-text" class="shot-text" aria-live="polite"></p>
+        </div>
+
+        <div id="drill" class="view" hidden>
+          <h2>Footwork drill</h2>
+          <p>A shuttle lands in one zone. Tap that zone before it fades. You get 30 seconds.</p>
+          <div class="stats">
+            <div><span id="score">0</span><small>Score</small></div>
+            <div><span id="time">30</span><small>Seconds</small></div>
+            <div><span id="best">0</span><small>Best</small></div>
+          </div>
+          <button id="start" class="go">Start drill</button>
+          <p id="drill-msg" aria-live="polite"></p>
+        </div>
+
+        <div id="quiz" class="view" hidden>
+          <h2>Name the shot</h2>
+          <p id="quiz-q">Press start to get your first question.</p>
+          <div id="quiz-opts" class="shots"></div>
+          <div class="stats"><div><span id="q-score">0</span><small>Correct</small></div><div><span id="q-streak">0</span><small>Streak</small></div></div>
+          <button id="quiz-next" class="go">Start quiz</button>
+          <p id="quiz-msg" aria-live="polite"></p>
+        </div>
+
+        <div id="plan" class="view" hidden>
+          <h2>Session planner</h2>
+          <p>Choose the shots you want to practice and how long you have. The planner splits your time and coaches you through each block.</p>
+          <div id="plan-shots" class="shots"></div>
+          <label class="mins">Minutes <input id="plan-mins" type="number" min="3" max="60" value="10"></label>
+          <button id="plan-go" class="go">Build and start</button>
+          <div id="plan-now" class="plan-now" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rules" aria-labelledby="rules-h">
+      <h2 id="rules-h">The rules, one at a time</h2>
+      <details>
+        <summary>How do you win a game?</summary>
+        <p>Play to 21 points, and win by at least 2. If the score reaches 29 all, the next point wins at 30. A match is the best of three games, and you score on every rally, whether or not you served.</p>
+      </details>
+      <details>
+        <summary>Who serves, and from where?</summary>
+        <p>Serve diagonally to the opposite service box. Serve from the right box when your score is even and from the left box when it is odd. Whoever wins the rally serves next.</p>
+      </details>
+      <details>
+        <summary>What is different in singles and doubles?</summary>
+        <p>Singles uses the narrower court, and the serve can go all the way to the back line. Doubles uses the full width, but the serve must land before the shorter back service line, which is why short serves are so common.</p>
+      </details>
+      <details>
+        <summary>When does a shuttle count as in?</summary>
+        <p>A shuttle that touches any part of a line is in. It is out if it lands outside the lines, goes through or under the net, or does not cross the net.</p>
+      </details>
+      <details>
+        <summary>What counts as a fault?</summary>
+        <p>Hitting the net with your racket or body, reaching over the net to hit the shuttle, hitting it twice in a row, or letting it touch your body or clothes. A serve that is hit too high is also a fault.</p>
+      </details>
+      <details>
+        <summary>What is a let?</summary>
+        <p>A let means the rally is replayed with no point scored. It is called when something unexpected happens, such as a shuttle getting stuck in the net or a player being distracted by something on court.</p>
+      </details>
+      <details>
+        <summary>Are there breaks?</summary>
+        <p>There is a 60-second break when the leader reaches 11 points, and a 2-minute break between games.</p>
+      </details>
+    </section>
+
+    <section class="tips" aria-labelledby="tips-h">
+      <h2 id="tips-h">Tips for new players</h2>
+      <dl>
+        <dt>Hold the racket like a handshake</dt>
+        <dd>Keep your fingers loose between shots and squeeze only at contact. A tight grip from the start tires your forearm and kills your touch.</dd>
+        <dt>Get ready after every shot</dt>
+        <dd>Bend your knees, keep the racket up in front of you, and stay on the balls of your feet. Then move back to the middle of the court before the next shot comes.</dd>
+        <dt>Move your feet first</dt>
+        <dd>Most missed shots come from arriving late, not from a bad swing. Take small quick steps and get behind the shuttle before you hit it.</dd>
+        <dt>Clear and drop with the same swing</dt>
+        <dd>If both shots look the same until the last moment, your opponent cannot tell where the shuttle is going.</dd>
+        <dt>Do not smash everything</dt>
+        <dd>A smash from a bad position is easy to return. If you are off balance, a high clear gives you time to reset.</dd>
+        <dt>Keep your eyes on the shuttle</dt>
+        <dd>Watch the shuttle all the way to your racket, and use your free arm for balance when you reach up or back.</dd>
+        <dt>Serve low and short in doubles</dt>
+        <dd>A short serve that barely clears the net stops the other side from attacking right away.</dd>
+        <dt>Wear court shoes and warm up</dt>
+        <dd>Running shoes do not grip well when you move sideways. Loosen your shoulders, hips, and ankles before you play.</dd>
+      </dl>
+    </section>
+
+    <section class="players" aria-labelledby="players-h">
+      <h2 id="players-h">Players who shaped the game</h2>
+      <div id="player-list" class="player-list"></div>
+      <div class="compare">
+        <h3>Compare two players</h3>
+        <select id="cmp-a" aria-label="First player"></select>
+        <select id="cmp-b" aria-label="Second player"></select>
+        <button id="cmp-go" class="go small">Compare</button>
+        <div id="cmp-out" class="cmp-out" aria-live="polite"></div>
+      </div>
+      <article id="player-card" class="card" aria-live="polite">
+        <p>Choose a player to load their profile from Wikipedia.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer><p>Player summaries come from the Wikipedia REST API.</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
